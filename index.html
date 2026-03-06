@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝕂𝔸𝕀ℤ𝔼 𝕋𝕆𝕆𝕃 ℙℝ𝔼𝕆𝕁𝔼ℂ𝕋</title>
+
+<style>
+
+body{
+font-family:Arial;
+color:#74ff17;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+}
+
+/* Background Video */
+
+#bgvideo{
+position:fixed;
+right:0;
+bottom:0;
+min-width:100%;
+min-height:100%;
+object-fit:cover;
+z-index:-1;
+}
+
+/* Container */
+
+.container{
+width:90%;
+max-width:380px;
+}
+
+/* Title */
+
+.title{
+text-align:center;
+color:#ff0000;
+font-size:22px;
+margin-bottom:8px;
+text-shadow:0 0 10px #010203;
+}
+
+/* Card */
+
+.card{
+background:rgba(17,24,39,0.65);
+padding:12px;
+border-radius:12px;
+backdrop-filter:blur(8px);
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+/* Textarea */
+
+textarea{
+width:100%;
+height:90px;
+background:#0f172a;
+border:1px solid #2a3446;
+border-radius:6px;
+color:white;
+padding:8px;
+margin-top:6px;
+font-size:13px;
+}
+
+/* Select */
+
+select{
+width:100%;
+padding:8px;
+margin-top:8px;
+background:#0f172a;
+color:white;
+border:1px solid #2a3446;
+border-radius:6px;
+}
+
+/* Buttons */
+
+button{
+width:100%;
+padding:9px;
+margin-top:8px;
+border:none;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+font-size:13px;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+.blue{background:#010102;color:white}
+.green{background:#7048ff;color:white}
+.orange{background:#ea580c;color:white}
+
+/* Info */
+
+.info{
+font-size:12px;
+opacity:0.8;
+margin-top:4px;
+}
+
+/* Row */
+
+.row{
+display:flex;
+gap:8px;
+margin-top:8px;
+}
+
+.row button{
+flex:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background Video -->
+
+<video autoplay muted loop id="bgvideo">
+<source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+
+<div class="title">𝕂𝔸𝕀ℤ𝔼 𝕋𝕆𝕆𝕃 ℙℝ𝔼𝕆𝕁𝔼ℂ𝕋</div>
+
+<div class="card">
+
+<label>ដាក់ information acc ចូលខាងក្រោម⬇️<label>
+<textarea id="input"></textarea>
+
+<select id="mode">
+<option value="userpass">យកឈ្មោៈនឹងលេខកូដ📝🔐</option>
+<option value="user">យកឈ្មោៈ 📝</option>
+<option value="pass">យកលេខកូដ🔐</option>
+</select>
+
+<button class="blue" onclick="convert()">Convert</button>
+
+<label>Result</label>
+<textarea id="result"></textarea>
+
+<div class="row">
+<button class="green" onclick="copyResult()">Copy</button>
+<button class="orange" onclick="removeDup()">Remove Duplicates</button>
+</div>
+
+<div class="info" id="count">acc សរុបទទួលបាន📂: 0</div>
+
+</div>
+
+</div>
+
+<script>
+
+function detect(line){
+if(line.includes(":")) return ":"
+if(line.includes("|")) return "|"
+if(line.includes(";")) return ";"
+return ":"
+}
+
+function convert(){
+
+let data=document.getElementById("input").value.split("\n")
+let mode=document.getElementById("mode").value
+let out=[]
+
+data.forEach(line=>{
+
+let sep=detect(line)
+let p=line.split(sep)
+
+if(mode==="userpass" && p.length>=2)
+out.push(p[0]+":"+p[1])
+
+if(mode==="user")
+out.push(p[0])
+
+if(mode==="pass" && p.length>=2)
+out.push(p[1])
+
+})
+
+document.getElementById("result").value=out.join("\n")
+updateCount()
+
+}
+
+function removeDup(){
+
+let lines=document.getElementById("result").value.split("\n")
+let unique=[...new Set(lines)]
+document.getElementById("result").value=unique.join("\n")
+updateCount()
+
+}
+
+function copyResult(){
+let text=document.getElementById("result")
+text.select()
+document.execCommand("copy")
+alert("Copied!")
+}
+
+function updateCount(){
+let lines=document.getElementById("result").value.split("\n").filter(x=>x)
+document.getElementById("count").innerText="acc សរុបទទួលបាន📂: "+lines.length
+}
+</script>
+
+</body>
+</html>
